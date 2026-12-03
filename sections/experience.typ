@@ -16,15 +16,15 @@
 
 #entry(
   org: "ETH Robotics Club (ETHRC)",
-  page: "semg-prosthetic-hand",
+  url: "https://hri.ethrobotics.ch",
   location: "Zürich, Switzerland",
   title: "Robotics Team Lead · 17-person team",
   date: "Sep 2026 - Feb 2027",
 )[
-  - Led software and model training for an sEMG-controlled prosthetic hand built from scratch.
-  - Co-designed a low-cost 64-electrode sEMG array (custom amplifiers, compact PCB).
-  - Chose the smallest MCU able to run the model while sampling 64 channels at 2~kHz.
-  - Managed a silicone feedback armband (vibrotactile, skin-stretch, pressure) fed by the hand over BLE.
+  - Lead software and model training for an sEMG-controlled prosthetic hand built from scratch.
+  - Co-designing a low-cost 64-electrode sEMG array (custom amplifiers, compact PCB).
+  - Selection of smallest MCU able to run the model while sampling 64 channels at 2~kHz.
+  - Leading a silicone feedback armband (vibrotactile, skin-stretch, pressure) fed by the hand over BLE.
 ]
 
 #entry(

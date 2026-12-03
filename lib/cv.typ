@@ -29,10 +29,11 @@
 // Portfolio base URL used by `page:` links.
 #let site = "https://marcos.oriol-tech.com/"
 
+// Heading text with a small ↗ link marker.
+#let _linked(head, target) = link(target, head + h(0.25em) + text(size: 0.8em, fill: _muted, baseline: -0.1em, sym.arrow.tr))
+
 // Heading text, linked to its portfolio page when `page` is set.
-#let _paged(head, page) = if page == none or head == none { head } else {
-  link(site + page, head + h(0.25em) + text(size: 0.8em, fill: _muted, baseline: -0.1em, sym.arrow.tr))
-}
+#let _paged(head, page) = if page == none or head == none { head } else { _linked(head, site + page) }
 
 // Apply `f` only when `x` is set.
 #let _opt(f, x) = if x != none { f(x) }
@@ -150,8 +151,11 @@
 
 // Experience / education item (optional `stack` like in `project`).
 //   #entry(org: "ACME", location: "Barcelona", title: "Engineer", date: "2024 – now")[ - bullets ]
-#let entry(org: none, title: none, location: none, date: none, stack: (), page: none, body) = _item(
-  _paged(org, page), date, title, location, body, stack,
+// `url` links the heading to any external site ("hri.ethrobotics.ch" or a full https URL);
+// it takes precedence over `page`.
+#let entry(org: none, title: none, location: none, date: none, stack: (), page: none, url: none, body) = _item(
+  if url != none and org != none { _linked(org, _full-url(url)) } else { _paged(org, page) },
+  date, title, location, body, stack,
 )
 
 // Project item.
